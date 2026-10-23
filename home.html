@@ -298,13 +298,15 @@
                 console.warn("Chưa có dữ liệu home_content trong DB, vui lòng cấu hình trong Admin.");
             }
 
-            // Tự động set ngôn ngữ dựa trên URL hoặc mặc định là Tiếng Việt
+            // Tự động set ngôn ngữ dựa trên URL, MẶC ĐỊNH LÀ TIẾNG ANH
             const urlParams = new URLSearchParams(window.location.search);
             const urlLang = urlParams.get('lang');
-            if (urlLang === 'en') {
-                setLanguage('en');
-            } else {
+            
+            // Nếu URL có đuôi ?lang=vi thì mới dùng tiếng Việt, còn lại mặc định phang tiếng Anh
+            if (urlLang === 'vi') {
                 setLanguage('vi');
+            } else {
+                setLanguage('en');
             }
 
             // Gọi API lấy bài viết

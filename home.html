@@ -79,7 +79,10 @@
                         <button onclick="setLanguage('vi')" id="lang-btn-vi" class="px-3 py-1 rounded-full text-xs font-bold bg-brand text-white shadow-sm transition">VN</button>
                         <button onclick="setLanguage('en')" id="lang-btn-en" class="px-3 py-1 rounded-full text-xs font-bold text-gray-600 hover:text-brand transition">EN</button>
                     </div>
-
+                    <a href="ebook.html" class="border border-brand text-brand-dark bg-brand-light/40 hover:bg-brand-light px-4 py-2 rounded-full font-medium transition flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-book-open text-xs text-brand"></i>
+                        <span data-i18n="nav_ebook">Free eBook</span>
+                    </a>
                     <!-- Nút Mở Itinerary Builder sang Tab Mới -->
                     <a href="itinerary_builder.html" target="_blank" class="bg-brand text-white px-4 py-2 rounded-full font-medium hover:bg-brand-dark transition shadow-md flex items-center gap-2 text-sm">
                         <span data-i18n="nav_itinerary">Tạo Lịch Trình</span>
@@ -108,6 +111,7 @@
             <a href="#about" data-i18n="nav_about" class="block px-4 py-2 text-gray-600 hover:bg-brand-light hover:text-brand-dark transition">Về dự án</a>
             <a href="#founder" data-i18n="nav_founder" class="block px-4 py-2 text-gray-600 hover:bg-brand-light hover:text-brand-dark transition">Founder</a>
             <a href="#news" data-i18n="nav_news" class="block px-4 py-2 text-gray-600 hover:bg-brand-light hover:text-brand-dark transition">Bài viết</a>
+            <a href="ebook.html" data-i18n="nav_ebook" class="block px-4 py-2 mt-2 text-emerald-700 font-semibold hover:bg-brand-light border-t border-gray-50">Free eBook</a>
             <a href="m_itinerary_builder.html" target="_blank" data-i18n="nav_itinerary" class="block px-4 py-2 mt-2 text-brand font-semibold hover:bg-brand-light border-t border-gray-50">Tạo Lịch Trình</a>
         </div>
     </nav>
@@ -132,6 +136,10 @@
                     <a href="itinerary_builder.html" target="_blank" data-i18n="hero_btn_create" class="bg-white hover:bg-gray-100 text-brand-dark font-semibold py-3 px-8 rounded-full shadow-lg transition transform hover:-translate-y-1 flex items-center justify-center gap-2">
                         <span>Tạo Lịch Trình Ngay</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                    <a href="ebook.html" class="bg-white/15 hover:bg-white/25 text-white border border-white/40 backdrop-blur-sm font-semibold py-3 px-7 rounded-full shadow-lg transition transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-book-open text-sm"></i>
+                        <span data-i18n="hero_btn_ebook">Free Travel eBook</span>
                     </a>
                 </div>
             </div>
@@ -282,7 +290,10 @@
         let currentFilter = 'Tất cả';
 
         // Biến lưu trữ dữ liệu đa ngôn ngữ kéo từ DB
-        let i18nData = { vi: {}, en: {} };
+        let i18nData = {
+            vi: { nav_ebook: 'Tải eBook', hero_btn_ebook: 'Nhận eBook Miễn Phí' },
+            en: { nav_ebook: 'Free eBook', hero_btn_ebook: 'Free Travel eBook' }
+        };
         
         // Khởi tạo app: Kéo text Trang chủ -> Cài đặt ngôn ngữ -> Kéo Bài viết
         async function initHomeContent() {
